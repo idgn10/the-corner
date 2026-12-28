@@ -31,7 +31,9 @@ coste: el alojamiento es gratuito mientras se valida el prototipo.
   aleatorio, que se borra entera al terminar, tanto si sale bien como si falla. El vídeo con el esqueleto y la
   ficha se quedan solo en la memoria de tu sesión y se liberan al pulsar "Analizar otro vídeo" o al cerrar la
   sesión. La única excepción es que el servidor se caiga a mitad de un análisis: entonces la carpeta temporal
-  puede quedarse hasta que el servidor se reinicie.
+  puede quedarse hasta que el servidor se reinicie. MediaPipe, la librería de Google que detecta la postura, envía a
+  Google estadísticas de uso; según sus responsables, nunca los datos que se analizan
+  ([detalle](https://github.com/google-ai-edge/mediapipe/issues/6291)).
 
 ---
 
@@ -73,8 +75,8 @@ Lo que necesita no es un informe biomecánico: es **saber qué corregir mañana*
 | Must | Extracción de pose, vídeo con esqueleto, detección de golpes por mano, métricas, puntuación, CLI y app local | Hecho |
 | Should | Ficha visual cuidada, consejos por reglas, despliegue en Streamlit Community Cloud | Hecho (app publicada en Streamlit Community Cloud) |
 | Could | Consejos redactados con la API de Claude, evolución entre sesiones | Descartado por ahora (no usar IA generativa donde una regla basta) |
-| Beta | Detectar crochets, uppercuts y esquivas (no puntúan; dejan de contar como recto y como guardia baja) | En pruebas, calibrado con un solo boxeador |
-| Won't (por ahora) | Puntuar curvos y esquivas, varias personas en plano, tiempo real | Fuera de alcance |
+| Beta | Detectar crochets, uppercuts y esquivas (la técnica se puntúa solo con los rectos; los curvos suman al volumen y no cuentan como recto ni como guardia baja) | En pruebas, calibrado con un solo boxeador |
+| Won't (por ahora) | Puntuar la técnica de curvos y esquivas, varias personas en plano, tiempo real | Fuera de alcance |
 
 Además del plan inicial: gráfica de la sesión, momentos para revisar con salto al vídeo y modo demo.
 
@@ -121,7 +123,7 @@ izquierda en el 54% de tus directos: mantenla pegada a la barbilla mientras golp
 
 ## 7. Validación y decisiones de calibración
 
-Grabé 5 clips con el iPhone (casi de perfil, 60 fps), cada uno pensado como **caso de prueba**:
+Grabé 5 clips con el iPhone (en diagonal, a unos 40°, y a 60 fps), cada uno pensado como **caso de prueba**:
 si el sistema no baja la nota en la métrica correcta, algo falla.
 
 | Clip | Qué hice | Golpes detectados (izq. / der.) | Nota (v2) |
@@ -132,7 +134,9 @@ si el sistema no baja la nota en la métrica correcta, algo falla.
 | 1-2 vago | Las mismas combinaciones, con peor técnica a propósito | 15 / 13 | 72 |
 | Sombra libre | Sombra con movimiento, curvos y esquivas | 22 / 9 rectos + 25 curvos (13 crochets y 12 uppercuts) y 11 esquivas (beta) | 82 |
 
-Todos los conteos coinciden con los golpes reales. El 1-2 "vago" pierde 22 puntos frente al bueno, y los
+En los cuatro clips de rectos, los conteos coinciden con los golpes contados a mano. En sombra libre no: al menos un
+directo sale como crochet, y los conteos de curvos y esquivas no son una medida de acierto (ver
+[docs/DECISIONES.md](docs/DECISIONES.md), punto 15). El 1-2 "vago" pierde 22 puntos frente al bueno, y los
 pierde donde debe: guardia (100 → 65), mano contraria (87 → 70) y extensión (100 → 69).
 
 Las notas son de la versión de puntuación v2 (curvos y esquivas en beta). Solo son comparables entre análisis
@@ -180,7 +184,13 @@ Decisiones tomadas con los datos:
 - Calibrado con una sola persona y 5 clips. Falta probarlo con otros cuerpos, niveles y móviles.
 - Hay que grabar de una forma concreta: cámara fija, cuerpo entero, de lado o en diagonal y una sola persona en
   imagen. Con otros ángulos de cámara habría que recalibrar; de frente no da nota.
-- Ganchos, uppercuts y esquivas se detectan en modo de prueba y todavía no cuentan para la nota.
+- Ganchos, uppercuts y esquivas se detectan en modo de prueba. Su técnica no se puntúa, pero los ganchos y uppercuts
+  detectados sí suman al volumen (golpes por minuto), que es el 11 % de la nota.
+- Todavía no hay una medida de acierto con vídeos de otras personas: la validación comprueba que los cambios no alteran
+  los resultados, no que los resultados sean correctos.
+- Un 1-2 muy rápido (menos de unos 0,3 s entre golpes) puede puntuar como mala técnica aunque sea limpio, y un golpe con
+  el brazo fuera más de unos 0,3 s puede contar dos veces. Las dos cosas están reproducidas con golpes simulados en
+  `tests/`; falta medir cuánto pasan en vídeos reales.
 - No valora la posición de los pies: grabando de lado, un pie tapa al otro.
 - Los resultados pueden variar un poco: con vídeos a menos de 50 fps la nota sale como orientativa, y la app
   publicada puede contar 1-2 golpes distintos que el análisis en local.
@@ -194,7 +204,7 @@ Detalle de cada limitación en [docs/DECISIONES.md](docs/DECISIONES.md#limitacio
 3. Evolución entre sesiones: guardar cada análisis y enseñar la tendencia de la nota y de cada métrica.
    Es lo que convierte un análisis puntual en un hábito.
 4. Base medible: pedir un ángulo de cámara en diagonal o estimar la profundidad (pose 3D de MediaPipe).
-5. Sacar de beta los curvos y las esquivas: validarlos con otros boxeadores y decidir si puntúan.
+5. Sacar de beta los curvos y las esquivas: validarlos con otros boxeadores y decidir si se puntúa su técnica.
 6. Rondas guiadas: "3 minutos de jab-directo" con objetivos, y comparar la sesión con la anterior.
 7. Consejos redactados con IA solo si las pruebas con usuarios muestran que las reglas se quedan cortas.
 
@@ -236,6 +246,19 @@ margen por encima de los brazos y por debajo de los pies; una prueba de 5 segund
 antes de grabar de verdad (cara y dos puños a la vista, nada fuera de la imagen); sombra libre y quieto en el sitio, sin saco, sin guantes y sin vendas;
 de 20 a 60 s a 60 fotogramas por segundo; solo una persona en la imagen, con buena luz y sin espejos detrás.
 
+En Linux hacen falta además las librerías del sistema de `packages.txt`.
+
+Pruebas, sin vídeos y en unos segundos:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests
+```
+
+Comprueban las reglas con golpes simulados y que la app arranca. GitHub las pasa en cada propuesta de cambios. La
+validación con los clips reales es `python scripts/validate.py`: compara con el resultado guardado y necesita los
+vídeos, que no están en el repo.
+
 Despliegue: ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md).
 
 ## Estructura
@@ -247,12 +270,16 @@ boxeo/
   pose.py              vídeo -> puntos del cuerpo por frame, suavizado
   metrics.py           ángulos, guardia, base, tramo activo, línea de tiempo
   punches.py           detección de golpes
+  moves.py             curvos y esquivas (beta)
+  quality.py           fiabilidad del análisis
   scoring.py           notas 0-100 y total ponderado
   tips.py              consejos por reglas
+  recording.py         texto de "Cómo grabar" y avisos al subir
   render.py            vídeo anotado en H.264
-  card.py, charts.py   ficha visual y gráfica de la sesión
+  card.py, charts.py, drawings.py   ficha visual, gráfica de la sesión y dibujos
   pipeline.py          todo junto (lo usan la app y el CLI)
-scripts/               analyze.py, download_model.py, make_demo.py
+scripts/               analyze.py, download_model.py, make_demo.py, validate.py
+tests/                 pruebas con golpes simulados y de la app
 demo/                  análisis de ejemplo para el modo demo (metrics.json y annotated.mp4,
                        el único vídeo en git)
 docs/                  plan, roadmap, decisiones y despliegue

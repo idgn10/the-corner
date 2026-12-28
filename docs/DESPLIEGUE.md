@@ -10,7 +10,7 @@ El repo ya está preparado. Tú solo tienes que hacer los pasos de la web (unos 
 | `packages.txt` | Librerías del sistema que necesita el servidor Linux, sacadas de las dependencias reales de los paquetes: `libgl1`, `libglib2.0-0`, `libsm6`, `libxext6` (OpenCV), `libegl1`, `libgles2` (MediaPipe) y `libportaudio2` (`sounddevice`, que carga MediaPipe) |
 | `.streamlit/config.toml` | Tema visual y límite de subida de 300 MB |
 | `app.py` | Descarga el modelo de pose (9 MB) al arrancar, porque `models/` no está en git |
-| `demo/metrics.json` | Datos del ejemplo para el botón "Ver un ejemplo" (sin vídeo, ver abajo) |
+| `demo/metrics.json` | Datos del ejemplo para el botón "Ver un ejemplo" (su vídeo es `demo/annotated.mp4`) |
 
 ## Pasos en la web
 
@@ -25,15 +25,11 @@ El repo ya está preparado. Tú solo tienes que hacer los pasos de la web (unos 
    - **App URL:** el subdominio que quieras, por ejemplo `thecorner-boxeo` → `https://thecorner-boxeo.streamlit.app`
 4. Abre **Advanced settings**:
    - **Python version:** elige **3.11** (es con la que está probado todo).
-   - **Secrets:** déjalo vacío por ahora. Solo si quieres el vídeo en el ejemplo, pon:
-     ```toml
-     DEMO_VIDEO_URL = "https://youtu.be/TU_VIDEO"
-     ```
-     (ver "Vídeo del ejemplo" abajo). Pulsa **Save**.
+   - **Secrets:** déjalo vacío (el ejemplo ya lleva su vídeo). Pulsa **Save**.
 5. Pulsa **Deploy**. El primer arranque instala todo y tarda **5-10 minutos**. Puedes ver el progreso en el
    panel de la derecha ("Manage app" → logs).
 6. Cuando cargue, comprueba:
-   - `https://TU-APP.streamlit.app/?demo=1` → debe salir el análisis de ejemplo (sin vídeo, con un aviso).
+   - `https://TU-APP.streamlit.app/?demo=1` → debe salir el análisis de ejemplo con su vídeo.
    - Sube un clip **corto (15-20 s) en 1080p** y espera al resultado. El servidor gratuito es más lento que
      tu Mac: calcula **2-4 veces lo que tarda en local** (no lo he podido medir allí).
 7. Pásame el enlace y actualizo el README.

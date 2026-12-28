@@ -9,8 +9,8 @@ Explicación en lenguaje sencillo de cómo se calcula la nota, **tal y como est�
 
 - La app detecta en cada fotograma del vídeo **33 puntos del cuerpo** (nariz, hombros, codos, muñecas,
   caderas, rodillas, tobillos…). Es lo que se dibuja como esqueleto.
-- Si un punto se ve poco (visibilidad menor de **0,5** sobre 1), se descarta. Si un punto desaparece
-  menos de **0,2 s**, se rellena uniendo el antes y el después.
+- Si un punto se ve poco (visibilidad menor de **0,5** sobre 1), se descarta. Si un punto desaparece,
+  los primeros **0,2 s** se rellenan uniendo el antes y el después; el resto de un hueco más largo queda vacío.
 - Para quitar temblores, cada punto se suaviza con la **mediana de 0,1 s** de vídeo.
 - **Todas las distancias se miden en "anchuras de hombro"** (la distancia de un hombro al otro), no en
   píxeles. Así da igual si estás cerca o lejos de la cámara. La anchura de hombro se toma como la
@@ -64,7 +64,7 @@ Y acaba en la **bajada final**: la última vez que tienes las dos manos arriba
 a subir, has terminado y eso no cuenta como guardia baja. Si las bajas y luego vuelves a subir la guardia, sí
 cuenta: es un fallo real. Subir estos valores esconde fallos (con 0,3 s ya se escondía uno del 1-2 vago).
 
-### Curvos y esquivas (beta: no puntúan)
+### Curvos y esquivas (beta: solo suman al volumen los curvos)
 
 La app detecta también **crochet, uppercut y esquiva** (`boxeo/moves.py`). Se muestran como "Beta" en la ficha y
 en la gráfica, y **la nota juzga solo los rectos, salvo el volumen**. Tienen tres efectos:
@@ -172,7 +172,7 @@ Casos especiales:
   lo que hay son sobre todo curvos y esquivas (al menos 5, más que rectos, grabando de lado o en diagonal), el
   mensaje lo dice: "Hemos detectado sobre todo curvos y esquivas. Por ahora The Corner solo puntúa jabs y
   directos: incluye al menos 5 en tu sombra para tener nota."
-- **Versión de puntuación:** cada análisis guarda la suya (`scoring_version`, hoy **v2**) y la ficha la enseña.
+- **Versión de puntuación:** cada análisis guarda la suya (`scoring_version`, hoy **v2**) en `metrics.json`.
   Las notas solo son comparables con la misma versión (v1 = antes de curvos y esquivas; `docs/DECISIONES.md`,
   punto 17).
 - **Si la fiabilidad del análisis es baja, tampoco hay nota total** (mejor ningún dato que uno falso). La ficha
@@ -224,7 +224,7 @@ El tramo activo dura **35,5 s** (se quitan 1,6 s del principio y del final, en l
 
 | Métrica | Dato del vídeo | Cuenta | Nota |
 |---|---|---|---|
-| Guardia | dos manos arriba el **71,1%** del tiempo entre golpes | (71,1 − 40) ÷ (90 − 40) × 100 = 62,2 | **62** |
+| Guardia | dos manos arriba el **72,3%** del tiempo entre golpes | (72,3 − 40) ÷ (90 − 40) × 100 = 64,6 | **65** |
 | Mano contraria | 21 de 28 golpes con la otra mano arriba = **75%** (bajas la otra mano en 2 jabs y en 5 directos) | (75 − 40) ÷ (90 − 40) × 100 = 70 | **70** |
 | Extensión | 18 de 28 golpes llegan a 160° = **64,3%** (10 se quedan cortos; codo medio 163°) | (64,3 − 30) ÷ (80 − 30) × 100 = 68,6 | **69** |
 | Vuelta a la guardia | **0,37 s** de media | (0,37 − 0,8) ÷ (0,4 − 0,8) × 100 = 107,5 → máximo 100 | **100** |
@@ -235,29 +235,29 @@ El tramo activo dura **35,5 s** (se quitan 1,6 s del principio y del final, en l
 
 | Métrica | Nota × peso |
 |---|---|
-| Guardia | 62 × 25 = 1.550 |
+| Guardia | 65 × 25 = 1.625 |
 | Mano contraria | 70 × 20 = 1.400 |
 | Extensión | 69 × 20 = 1.380 |
 | Vuelta a la guardia | 100 × 15 = 1.500 |
 | Volumen | 55 × 10 = 550 |
-| **Suma** | **6.380** |
+| **Suma** | **6.455** |
 
-6.380 ÷ 90 = 70,9 → **71 / 100** ("Buen nivel").
+6.455 ÷ 90 = 71,7 → **72 / 100** ("Buen nivel").
 
 **Consejos** (lo que resta cada métrica = (100 − nota) × peso):
 
 | Métrica | Resta | ¿Consejo? |
 |---|---|---|
-| Guardia | 38 × 25 = **950** | 1.º |
+| Guardia | 35 × 25 = **875** | 1.º |
 | Extensión | 31 × 20 = **620** | 2.º |
 | Mano contraria | 30 × 20 = **600** | 3.º |
 | Volumen | 45 × 10 = 450 | no |
 | Vuelta a la guardia | 0 × 15 = 0 | no |
 
-1. *"Entre golpes tienes las dos manos arriba solo el 71% del tiempo. Después de cada golpe, vuelve a
+1. *"Entre golpes tienes las dos manos arriba solo el 72% del tiempo. Después de cada golpe, vuelve a
    llevar los puños a la barbilla antes de moverte."*
-2. *"El 36% de tus golpes se quedan cortos (codo por debajo de 160°): termina cada golpe con el brazo
-   estirado, como si quisieras atravesar el objetivo."*
+2. *"En el 36% de tus golpes no llegas a estirar el brazo (codo por debajo de 160°): termina cada golpe con el
+   brazo estirado, como si quisieras atravesar a tu rival."*
 3. *"Bajas la mano izquierda en el 38% de tus directos: mantenla pegada a la barbilla mientras golpeas con la otra."*
 
 (El 38% es 5 de 13 directos. Se habla de los directos porque es donde más bajas la otra mano: en los jabs solo es el 13%.)
@@ -318,7 +318,7 @@ En **vuelta a la guardia** es al revés (menos es mejor): bajar `good` (0,4 s) l
 | `video.max_seconds` | 60 | duración máxima analizada |
 | `pose.min_visibility` | 0,5 | más alto descarta más puntos dudosos (más huecos); más bajo acepta puntos poco fiables |
 | `pose.smooth_seconds` | 0,1 s | más alto = esqueleto más estable pero picos de golpe más "aplastados" |
-| `pose.max_gap_seconds` | 0,2 s | huecos más largos que esto no se rellenan |
+| `pose.max_gap_seconds` | 0,2 s | cuánto se rellena, como mucho, de cada hueco |
 
 ### Fiabilidad del análisis (no cambia cómo se puntúa, pero con fiabilidad baja no hay nota total)
 

@@ -1,0 +1,583 @@
+{
+ "scoring_version": "v2",
+ "fps": 60,
+ "size": [
+  404,
+  720
+ ],
+ "stance": "orthodox",
+ "casos": {
+  "jabs": {
+   "total": 93,
+   "fiabilidad": "alta",
+   "notas": {
+    "guard": 100,
+    "other_hand": 100,
+    "extension": 100,
+    "recovery": 100,
+    "base": 0,
+    "volume": 35
+   },
+   "valores": {
+    "guard": 100.0,
+    "other_hand": 100.0,
+    "extension": 100.0,
+    "recovery": 0.2,
+    "base": 0.0,
+    "volume": 37.3
+   },
+   "golpes": [
+    {
+     "type": "jab",
+     "frame_start": 45,
+     "frame_peak": 69,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 135,
+     "frame_peak": 159,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 225,
+     "frame_peak": 249,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 315,
+     "frame_peak": 339,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 405,
+     "frame_peak": 429,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 495,
+     "frame_peak": 519,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 585,
+     "frame_peak": 609,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 675,
+     "frame_peak": 699,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    }
+   ],
+   "movimientos": []
+  },
+  "uno_dos": {
+   "total": 100,
+   "fiabilidad": "alta",
+   "notas": {
+    "guard": 100,
+    "other_hand": 100,
+    "extension": 100,
+    "recovery": 100,
+    "base": 0,
+    "volume": 100
+   },
+   "valores": {
+    "guard": 100.0,
+    "other_hand": 100.0,
+    "extension": 100.0,
+    "recovery": 0.18,
+    "base": 0.0,
+    "volume": 72.5
+   },
+   "golpes": [
+    {
+     "type": "jab",
+     "frame_start": 45,
+     "frame_peak": 69,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 69,
+     "frame_peak": 93,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 135,
+     "frame_peak": 159,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 159,
+     "frame_peak": 183,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 225,
+     "frame_peak": 249,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 249,
+     "frame_peak": 273,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 315,
+     "frame_peak": 339,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 339,
+     "frame_peak": 363,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 405,
+     "frame_peak": 429,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 429,
+     "frame_peak": 453,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 495,
+     "frame_peak": 519,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 519,
+     "frame_peak": 543,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 585,
+     "frame_peak": 609,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 609,
+     "frame_peak": 633,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 675,
+     "frame_peak": 699,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 699,
+     "frame_peak": 723,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    }
+   ],
+   "movimientos": []
+  },
+  "uno_dos_rapido": {
+   "total": 66,
+   "fiabilidad": "alta",
+   "notas": {
+    "guard": 100,
+    "other_hand": 20,
+    "extension": 100,
+    "recovery": 0,
+    "base": 0,
+    "volume": 100
+   },
+   "valores": {
+    "guard": 100.0,
+    "other_hand": 50.0,
+    "extension": 100.0,
+    "recovery": 0.83,
+    "base": 0.0,
+    "volume": 73.7
+   },
+   "golpes": [
+    {
+     "type": "jab",
+     "frame_start": 45,
+     "frame_peak": 69,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 57,
+     "frame_peak": 81,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 135,
+     "frame_peak": 159,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 147,
+     "frame_peak": 171,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 225,
+     "frame_peak": 249,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 237,
+     "frame_peak": 261,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 315,
+     "frame_peak": 339,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 327,
+     "frame_peak": 351,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 405,
+     "frame_peak": 429,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 417,
+     "frame_peak": 441,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 495,
+     "frame_peak": 519,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 507,
+     "frame_peak": 531,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 585,
+     "frame_peak": 609,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 597,
+     "frame_peak": 621,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 675,
+     "frame_peak": 699,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 1.5
+    },
+    {
+     "type": "directo",
+     "frame_start": 687,
+     "frame_peak": 711,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.167
+    }
+   ],
+   "movimientos": []
+  },
+  "mezcla": {
+   "total": 91,
+   "fiabilidad": "alta",
+   "notas": {
+    "guard": 86,
+    "other_hand": 100,
+    "extension": 100,
+    "recovery": 100,
+    "base": 0,
+    "volume": 51
+   },
+   "valores": {
+    "guard": 82.9,
+    "other_hand": 90.9,
+    "extension": 81.8,
+    "recovery": 0.18,
+    "base": 0.0,
+    "volume": 45.3
+   },
+   "golpes": [
+    {
+     "type": "jab",
+     "frame_start": 45,
+     "frame_peak": 69,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 105,
+     "frame_peak": 129,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 177,
+     "frame_peak": 201,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 225,
+     "frame_peak": 249,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 249,
+     "frame_peak": 273,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "directo",
+     "frame_start": 315,
+     "frame_peak": 339,
+     "other_hand_up": true,
+     "extended": false,
+     "recovery_s": 0.15
+    },
+    {
+     "type": "jab",
+     "frame_start": 525,
+     "frame_peak": 549,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 585,
+     "frame_peak": 609,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 609,
+     "frame_peak": 633,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.167
+    },
+    {
+     "type": "jab",
+     "frame_start": 825,
+     "frame_peak": 849,
+     "other_hand_up": false,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "directo",
+     "frame_start": 889,
+     "frame_peak": 909,
+     "other_hand_up": true,
+     "extended": false,
+     "recovery_s": 0.15
+    }
+   ],
+   "movimientos": [
+    {
+     "type": "crochet",
+     "hand": "left",
+     "frame_start": 395,
+     "frame_end": 403
+    },
+    {
+     "type": "esquiva",
+     "hand": null,
+     "frame_start": 455,
+     "frame_end": 487
+    },
+    {
+     "type": "esquiva",
+     "hand": null,
+     "frame_start": 725,
+     "frame_end": 757
+    },
+    {
+     "type": "crochet",
+     "hand": "left",
+     "frame_start": 965,
+     "frame_end": 973
+    }
+   ]
+  },
+  "sin_nota": {
+   "total": null,
+   "fiabilidad": "baja",
+   "notas": {
+    "guard": 100,
+    "other_hand": 100,
+    "extension": 100,
+    "recovery": 100,
+    "base": 0,
+    "volume": 0
+   },
+   "valores": {
+    "guard": 100.0,
+    "other_hand": 100.0,
+    "extension": 100.0,
+    "recovery": 0.2,
+    "base": 0.0,
+    "volume": 19.2
+   },
+   "golpes": [
+    {
+     "type": "jab",
+     "frame_start": 45,
+     "frame_peak": 69,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 255,
+     "frame_peak": 279,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    },
+    {
+     "type": "jab",
+     "frame_start": 465,
+     "frame_peak": 489,
+     "other_hand_up": true,
+     "extended": true,
+     "recovery_s": 0.2
+    }
+   ],
+   "movimientos": []
+  }
+ }
+}

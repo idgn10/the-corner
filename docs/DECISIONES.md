@@ -690,6 +690,19 @@ da SÍ).
 - **Límites:** un solo vídeo real con este problema y una sola persona. Si se elige la guardia equivocada, el brazo
   de atrás es el otro y sale el motivo general.
 
+## 24. Pruebas automáticas en GitHub (aprobado por Ignacio, 28 dic 2026)
+
+- **Problema:** la validación (`scripts/validate.py`) solo funciona donde están los vídeos y nada se comprobaba solo antes
+  de publicar.
+- **Qué hay ahora:** `tests/` prueba las reglas con golpes simulados, en los que se sabe la respuesta, y que la app arranca.
+  GitHub lo pasa en cada propuesta de cambios y en `main`.
+- **Casos de comparación:** `tests/casos/` guarda puntos del cuerpo simulados y lo que dice hoy el análisis en Python
+  (`esperado.json`). Otra versión de las reglas, como la web, puede leer los mismos archivos y compararse.
+- **Fallos conocidos apuntados como pruebas, sin arreglar:** un 1-2 rápido puntúa como mala técnica y un golpe mantenido
+  cuenta dos veces. Arreglarlos mueve notas.
+- **Lo que no hace:** no mide el acierto con personas reales ni sustituye a la validación con los clips.
+- **No cambia el análisis ni las notas:** no se ha tocado `boxeo/`, `app.py` ni `config.yaml`.
+
 ## Limitaciones en detalle
 
 El README resume las limitaciones en pocas líneas. Este es el detalle completo, tal como estaba en el README:

@@ -1,5 +1,14 @@
 # The Corner - Análisis de boxeo con IA
 
+## Comprobar un cambio (lo primero)
+- Siempre: `python -m pytest tests` (segundos, sin vídeos; antes, `pip install -r requirements-dev.txt`). GitHub lo pasa
+  solo en cada propuesta de cambios (`.github/workflows/pruebas.yml`).
+- Si toca el análisis: además `python scripts/validate.py` en el Mac de Ignacio, donde están los vídeos (SÍ o NO y tabla).
+  Si no hay vídeos (sesión en la nube), dilo: el cambio no está validado.
+- Nada directo a `main`, que publica la app: rama desde `origin/main`, propuesta de cambios y fusionar con las pruebas en
+  verde y el visto bueno de Ignacio. Ignacio no usa GitHub: esos pasos los hace Claude.
+- No subir ramas antiguas del Mac: su historial no es el de GitHub. Pasar solo los cambios a una rama nueva.
+
 ## Contexto
 Proyecto personal de Ignacio, inspirado en el análisis de pádel con cámaras e IA: estimación de pose ("esqueleto digital"),
 ficha del jugador y consejos. Aquí aplicado al boxeo: entra un vídeo de alguien haciendo sombra y sale
@@ -51,6 +60,8 @@ the-corner/
     download_model.py
     analyze.py           # CLI: python scripts/analyze.py data/video.mp4
     make_demo.py         # prepara demo/ desde un análisis de outputs/
+    validate.py          # compara los 18 clips con validate_reference.json (regresión, no acierto)
+  tests/                 # golpes simulados, arranque de la app y casos/ para comparar otra versión de las reglas
   boxeo/
     pose.py              # lectura de vídeo, landmarks por fotograma, suavizado
     metrics.py           # ángulos, guardia, mano contraria, vuelta a la guardia, base
@@ -60,7 +71,8 @@ the-corner/
     quality.py           # fiabilidad del análisis (alta / media / baja)
     tips.py              # consejos por reglas
     render.py            # esqueleto y overlays, escritura H.264
-    card.py, charts.py   # ficha y gráfica de la app
+    recording.py         # "Cómo grabar" (texto único) y avisos al subir
+    card.py, charts.py, drawings.py  # ficha, gráfica y dibujos de la app
     pipeline.py          # análisis completo (lo usan app.py y el CLI)
   docs/                  # SCORING, DECISIONES, DESPLIEGUE, ROADMAP, PLAN_Y_PROMPTS
   demo/                  # análisis de ejemplo: metrics.json y annotated.mp4 (único vídeo en git)
@@ -127,7 +139,8 @@ concreto. Con 85 o más, consejo de refuerzo. La API de Claude solo si Ignacio l
 ## Reglas de trabajo (importantes)
 - **Validación obligatoria** en cualquier cambio del análisis u optimización: pasar los 5 clips de prueba
   (jab, directo, uno_dos, uno_dos_vago, sombra). Golpes idénticos y nota total ±2. Si no se cumple, no se
-  sube: se descarta o se presenta a Ignacio una tabla de antes y después.
+  sube: se descarta o se presenta a Ignacio una tabla de antes y después. Lo comprueba `scripts/validate.py`.
+  Con el cambio aprobado: `--guardar-referencia` y `python tests/casos/generar.py`.
 - Referencia actual (local, 60 fps): jab 10/0 · 92, directo 0/10 · 90, uno_dos 6/6 · 94,
   uno_dos_vago 15/13 · 72, sombra 22/9 · 82 (25 curvos: 13 crochets y 12 uppercuts en la app; `moves_beta` de metrics.json
   dice 15 y 12 porque cuenta dos veces los 2 golpes que salen como los dos; 11 esquivas). Todos con fiabilidad alta
@@ -157,4 +170,6 @@ concreto. Con 85 o más, consejo de refuerzo. La API de Claude solo si Ignacio l
   sombra 27/12, antes de la beta de curvos). En un mismo equipo el análisis es determinista.
 - Medición 2D: los ángulos dependen de la cámara. Grabar con cámara fija, cuerpo entero, de lado o en
   diagonal (de frente da fiabilidad baja).
+- 1-2 muy rápidos y golpes mantenidos: puntúan o cuentan mal (`xfail` en `tests/test_reglas.py`). Arreglarlo mueve
+  notas: decide Ignacio.
 - Calibrado con un solo usuario, en casa y sin guantes.

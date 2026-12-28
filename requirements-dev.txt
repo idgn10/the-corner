@@ -1,0 +1,3 @@
+# Solo para pasar las pruebas (python -m pytest tests). La app publicada no lo instala.
+-r requirements.txt
+pytest==9.0.2
