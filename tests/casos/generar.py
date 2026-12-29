@@ -71,14 +71,15 @@ def analizar_csv(path):
     import boxeo.pipeline as pl
 
     df = pd.read_csv(path)
-    originales = pl.extract_landmarks, pl.render_video
+    originales = pl.extract_landmarks, pl.render_video, pl.reconocer
     pl.extract_landmarks = lambda p, cfg, progress=None: (df, {"fps": FPS, "size": SIZE, "n_frames": len(df)})
     pl.render_video = lambda *a, **k: None
+    pl.reconocer = lambda *a: None  # las reglas, esté o no el modelo entrenado
     try:
         with tempfile.TemporaryDirectory() as tmp:
             return resumen(pl.analyze("caso.mp4", tmp, pl.load_config()))
     finally:
-        pl.extract_landmarks, pl.render_video = originales
+        pl.extract_landmarks, pl.render_video, pl.reconocer = originales
 
 
 def main():

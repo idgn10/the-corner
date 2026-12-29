@@ -39,9 +39,17 @@ def _flag(cond, *inputs):
     return out
 
 
-def _hand_up(df, s, scale, shoulders_y, g):
+def trunk(df, fps):
+    """Tronco de pie (hombros a caderas) en pixeles. A diferencia de los hombros, casi no se estrecha de lado."""
+    sx, sy = (np.add(a, b) / 2 for a, b in zip(_pt(df, "l_shoulder"), _pt(df, "r_shoulder")))
+    hx, hy = (np.add(a, b) / 2 for a, b in zip(_pt(df, "l_hip"), _pt(df, "r_hip")))
+    long = pd.Series(np.hypot(sx - hx, sy - hy))
+    return long.rolling(int(4 * fps) | 1, center=True, min_periods=1).quantile(0.8).to_numpy()
+
+
+def _hand_up(df, s, trunk_len, scale, shoulders_y, g):
     """1 si la mano esta en guardia, 0 si no, NaN si faltan datos (regla en config: guard.rule)."""
-    to_nose = dist(df, f"{s}_wrist", "nose") / scale
+    to_nose = dist(df, f"{s}_wrist", "nose") / trunk_len
     _, wy = _pt(df, f"{s}_wrist")
     if g.get("rule", "shoulders") == "elbow":
         _, ey = _pt(df, f"{s}_elbow")
@@ -57,6 +65,7 @@ def add_features(df, fps, cfg):
     sw = pd.Series(dist(df, "l_shoulder", "r_shoulder"))
     scale = sw.rolling(max(1, int(2 * fps)), center=True, min_periods=1).median().to_numpy()
     out["scale"] = scale
+    trunk_len = trunk(df, fps)
     shoulders_y = (df["l_shoulder_y"].to_numpy(float) + df["r_shoulder_y"].to_numpy(float)) / 2
 
     for s in SIDES.values():
@@ -67,7 +76,7 @@ def add_features(df, fps, cfg):
             out[f"speed_{s}"] = np.hypot(np.gradient(wx), np.gradient(wy)) * fps / scale
         else:
             out[f"speed_{s}"] = np.nan
-        out[f"up_{s}"] = _hand_up(df, s, scale, shoulders_y, cfg["guard"])
+        out[f"up_{s}"] = _hand_up(df, s, trunk_len, scale, shoulders_y, cfg["guard"])
 
     b = cfg["base"]
     ratio = dist(df, "l_ankle", "r_ankle") / scale
@@ -95,7 +104,7 @@ def annotate_punches(df, punches, fps, cfg):
         o = "r" if s == "l" else "l"
         seg = df[f"up_{o}"].iloc[p["frame_start"]:p["frame_peak"] + 1]
         p["other_hand_up"] = bool(seg.mean() >= 0.5) if seg.notna().any() else None
-        p["extended"] = bool(p["angle_peak"] >= cfg["extension"]["good_angle"])
+        p["extended"] = None if p["angle_peak"] is None else bool(p["angle_peak"] >= cfg["extension"]["good_angle"])
         next_peaks = [f for f in peaks if f > p["frame_peak"]]
         end = min([len(df), p["frame_peak"] + int(max_rec * fps) + 1] + next_peaks)
         back = (df[f"up_{s}"] == 1) & (df[f"elbow_{s}"] < rc["max_elbow_angle"])

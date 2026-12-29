@@ -334,7 +334,7 @@ def review_moments(result, cfg, n=3):
         down = [p for p in down if p["type"] == worst] or down
         items = [(p["t_peak"], f"{name(p)}: bajas la {other[p['hand']]}") for p in _spread(by_time(down), n)]
     elif key == "extension":
-        short = sorted((p for p in punches if not p.get("extended")), key=lambda p: p["angle_peak"])[:n]
+        short = sorted((p for p in punches if p.get("extended") is False), key=lambda p: p["angle_peak"])[:n]
         items = [(p["t_peak"], f"{name(p)} sin estirar ({_n(p['angle_peak'])}°)") for p in by_time(short)]
     elif key == "recovery":
         slow = sorted(punches, key=lambda p: -p["recovery_s"])[:n]
