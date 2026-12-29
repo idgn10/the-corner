@@ -32,7 +32,9 @@ decision: hosting is free while the prototype is being validated.
   random name, which is deleted entirely when the analysis ends, whether it succeeds or fails. The video with the
   skeleton and the card stay only in your session's memory and are released when you press "Analizar otro vídeo"
   (analyze another video) or when the session closes. The only exception is a server crash in the middle of an
-  analysis: the temporary folder may then remain until the server restarts.
+  analysis: the temporary folder may then remain until the server restarts. MediaPipe, the Google library that detects
+  the pose, sends usage statistics to Google; according to its maintainers, never the data being analyzed
+  ([details](https://github.com/google-ai-edge/mediapipe/issues/6291)).
 
 ---
 
@@ -74,8 +76,8 @@ whether they are improving.
 | Must | Pose extraction, video with skeleton, per-hand punch detection, metrics, scoring, CLI and local app | Done |
 | Should | Polished card, rule-based tips, deployment on Streamlit Community Cloud | Done (app published on Streamlit Community Cloud) |
 | Could | Tips written with the Claude API, progress across sessions | Set aside for now (don't use generative AI where a rule is enough) |
-| Beta | Detect hooks, uppercuts and dodges (they don't score; they stop counting as a straight punch and as a low guard) | Being tested, calibrated with a single boxer |
-| Won't (for now) | Scoring curved punches and dodges, several people in frame, real time | Out of scope |
+| Beta | Detect hooks, uppercuts and dodges (technique is scored on straight punches only; hooks and uppercuts add to volume and don't count as a straight punch or as a low guard) | Being tested, calibrated with a single boxer |
+| Won't (for now) | Scoring the technique of curved punches and dodges, several people in frame, real time | Out of scope |
 
 Beyond the initial plan: session chart, moments to review with a jump to the video, and a demo mode.
 
@@ -122,7 +124,7 @@ left hand in 54% of your crosses: keep it glued to your chin while you punch wit
 
 ## 7. Validation and calibration decisions
 
-I recorded 5 clips with an iPhone (almost side-on, 60 fps), each designed as a **test case**:
+I recorded 5 clips with an iPhone (at a diagonal of about 40°, 60 fps), each designed as a **test case**:
 if the system doesn't lower the score on the right metric, something is wrong.
 
 | Clip | What I did | Punches detected (left / right) | Score (v2) |
@@ -133,7 +135,9 @@ if the system doesn't lower the score on the right metric, something is wrong.
 | 1-2 lazy | The same combinations, with deliberately worse technique | 15 / 13 | 72 |
 | Free shadowboxing | Shadowboxing with movement, curved punches and dodges | 22 / 9 straight punches + 25 curved (13 hooks and 12 uppercuts) and 11 dodges (beta) | 82 |
 
-All counts match the real punches. The "lazy" 1-2 loses 22 points against the good one, and it loses them
+In the four straight-punch clips, the counts match the punches counted by hand. In free shadowboxing they don't: at
+least one cross is detected as a hook, and the hook, uppercut and dodge counts are not a measure of accuracy (see
+[docs/DECISIONES.md](docs/DECISIONES.md), point 15; in Spanish). The "lazy" 1-2 loses 22 points against the good one, and it loses them
 where it should: guard (100 → 65), opposite hand (87 → 70) and extension (100 → 69).
 
 The scores are from scoring version v2 (curved punches and dodges in beta). They are only comparable between analyses
@@ -180,7 +184,13 @@ Decisions made with the data:
 - Calibrated with a single person and 5 clips. It still has to be tested with other bodies, levels and phones.
 - It needs a specific way of recording: fixed camera, full body, side-on or at a diagonal, and only one person in
   frame. Other camera angles would need recalibration; from the front it gives no score.
-- Hooks, uppercuts and dodges are detected in test mode and don't count toward the score yet.
+- Hooks, uppercuts and dodges are detected in test mode. Their technique isn't scored, but detected hooks and uppercuts
+  do add to volume (punches per minute), which is 11% of the score.
+- There is no accuracy figure with videos of other people yet: validation checks that changes don't alter the results,
+  not that the results are correct.
+- A very fast 1-2 (less than about 0.3 s between punches) can score as bad technique even if it is clean, and a punch held
+  out for more than about 0.3 s can count twice. Both are reproduced with simulated punches in `tests/`; how often they
+  happen in real videos still has to be measured.
 - It doesn't assess foot position: filming side-on, one foot hides the other.
 - Results can vary slightly: with videos below 50 fps the score is marked as indicative, and the published app
   can count 1-2 punches differently from the local analysis.
@@ -194,7 +204,7 @@ Details of each limitation in [docs/DECISIONES.md](docs/DECISIONES.md#limitacion
 3. Progress across sessions: save each analysis and show the trend of the score and of each metric.
    It's what turns a one-off analysis into a habit.
 4. Measurable stance: ask for a diagonal camera angle or estimate depth (MediaPipe 3D pose).
-5. Take curved punches and dodges out of beta: validate them with other boxers and decide whether they score.
+5. Take curved punches and dodges out of beta: validate them with other boxers and decide whether to score their technique.
 6. Guided rounds: "3 minutes of jab-cross" with goals, and compare the session with the previous one.
 7. AI-written tips only if user testing shows the rules fall short.
 
@@ -236,6 +246,19 @@ margin above your arms and below your feet; a 5-second test that you record, wat
 before recording for real (face and both fists in view, nothing outside the image); free shadowboxing standing in place, no bag, no gloves and no wraps;
 20 to 60 s at 60 frames per second; only one person in the image, with good light and no mirrors behind.
 
+On Linux, the system libraries in `packages.txt` are also needed.
+
+Tests, without videos and in a few seconds:
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest tests
+```
+
+They check the rules with simulated punches and that the app starts. GitHub runs them on every proposed change.
+Validation with the real clips is `python scripts/validate.py`: it compares against the saved result and needs the
+videos, which are not in the repo.
+
 Deployment: see [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) (in Spanish).
 
 ## Structure
@@ -247,12 +270,16 @@ boxeo/
   pose.py              video -> body points per frame, smoothing
   metrics.py           angles, guard, stance, active segment, timeline
   punches.py           punch detection
+  moves.py             curved punches and dodges (beta)
+  quality.py           reliability of the analysis
   scoring.py           scores 0-100 and weighted total
   tips.py              rule-based tips
+  recording.py         "How to record" text and upload warnings
   render.py            annotated video in H.264
-  card.py, charts.py   visual card and session chart
+  card.py, charts.py, drawings.py   visual card, session chart and drawings
   pipeline.py          everything together (used by the app and the CLI)
-scripts/               analyze.py, download_model.py, make_demo.py
+scripts/               analyze.py, download_model.py, make_demo.py, validate.py
+tests/                 tests with simulated punches and of the app
 demo/                  pre-analyzed sample for demo mode (metrics.json and annotated.mp4,
                        the only video in git)
 docs/                  plan, roadmap, decisions and deployment (in Spanish)
