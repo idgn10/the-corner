@@ -67,6 +67,7 @@ the-corner/
     metrics.py           # ángulos, guardia, mano contraria, vuelta a la guardia, base
     punches.py           # detección de golpes
     moves.py             # curvos y esquivas (beta)
+    reconocer.py         # golpes con el modelo entrenado; sin models/golpes.json (fuera de git) siguen las reglas
     scoring.py           # subnotas 0-100 y total ponderado
     quality.py           # fiabilidad del análisis (alta / media / baja)
     tips.py              # consejos por reglas
@@ -105,7 +106,7 @@ salvo el volumen, que suma los curvos (no las esquivas). Se muestran en ficha y 
 Sin nota por pocos rectos pero ≥ 5 curvos/esquivas (de lado o diagonal): mensaje "sobre todo curvos y esquivas".
 Ver DECISIONES punto 15.
 
-**Mano "arriba" (guard.rule = elbow):** muñeca a menos de 0,8 anchuras de hombro de la nariz y por encima del codo.
+**Mano "arriba" (guard.rule = elbow):** muñeca a menos de 0,4 troncos de la nariz y por encima del codo.
 
 **Métricas y pesos:**
 
@@ -119,7 +120,7 @@ Ver DECISIONES punto 15.
 | Base | Pies y rodillas | 0 (de perfil un pie tapa al otro) |
 
 Cada subnota es lineal entre un umbral "malo" y uno "bueno" (config.yaml). Total = media ponderada.
-**Con menos de 5 golpes rectos no hay nota** (ver Fiabilidad). `metrics.json` guarda `scoring_version` (hoy v2;
+**Con menos de 5 golpes rectos no hay nota** (ver Fiabilidad). `metrics.json` guarda `scoring_version` (hoy v3;
 v1 = antes de curvos y esquivas). Las notas solo son comparables con la misma versión: subirla (`SCORING_VERSION`
 en scoring.py) cuando un cambio mueva notas a propósito (DECISIONES punto 17).
 

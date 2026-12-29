@@ -2,7 +2,8 @@
 
 # Las notas solo son comparables entre analisis con la misma version (docs/DECISIONES.md, punto 17).
 # v1: antes de curvos y esquivas (sin campo en metrics.json). v2: curvos y esquivas en beta.
-SCORING_VERSION = "v2"
+# v3: golpes con el modelo entrenado (boxeo/reconocer.py) y "mano arriba" medida en troncos (punto 25).
+SCORING_VERSION = "v3"
 
 LABELS = {
     "guard": "Guardia",

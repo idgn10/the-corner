@@ -703,6 +703,27 @@ da SÍ).
 - **Lo que no hace:** no mide el acierto con personas reales ni sustituye a la validación con los clips.
 - **No cambia el análisis ni las notas:** no se ha tocado `boxeo/`, `app.py` ni `config.yaml`.
 
+## 25. Golpes con un modelo entrenado y "mano arriba" medida en troncos (29 dic 2026, sin publicar)
+
+- **Problema:** las reglas se ajustaron con un solo boxeador. Con 5.451 golpes anotados de otros
+  ([BoxingVI](https://github.com/Bikudebug/BoxingVI), 10 vídeos) aciertan el tipo en el 33 %: rectos 57 %, crochets 3 %,
+  uppercuts 19 %. Relajar umbrales casi no arregla los curvos.
+- **Modelo (`boxeo/reconocer.py`):** árboles de decisión que miran ±1/3 s de pose. Probado siempre con canales que no
+  había visto: 64 % (rectos 62 %, crochets 62 %, uppercuts 70 %), con 382 golpes inventados frente a 84 de las reglas.
+  En un vídeo propio etiquetado a mano y no usado para entrenar, 27 de 27 golpes con el tipo correcto y 2 inventados
+  (reglas: 19 de 27 y 2). Ese vídeo se miró también al elegir cómo juntar detecciones repetidas: hace falta otro.
+- **Usa los puntos poco visibles** que estima MediaPipe (columnas `_xr`, `_yr`). Sin ellos, en diagonal se pierde la
+  mano de atrás. Las métricas siguen usando solo los puntos visibles.
+- **Las esquivas** siguen por reglas: esos datos no las traen.
+- **"Mano arriba":** la distancia a la nariz iba en anchuras de hombro, que de lado se estrechan, y exigía más cuanto más
+  de lado. Ahora son 0,4 troncos. Con la medida anterior, entrenadores haciendo sombra tenían la otra mano "arriba" en
+  el 37-51 % de los rectos; ahora, en el 50-79 %. El valor es algo más amplio que la conversión exacta (0,33).
+- **Notas (v3, no comparables con v2):** jab 92 → 92, directo 90 → 91, 1-2 bueno 94 → 97, 1-2 vago 72 → 73,
+  sombra 82 → 93. Golpes idénticos en jab, directo y 1-2 bueno; vago 15/13 → 16/25 (ahora cuenta los directos a medio
+  estirar); sombra 22/9 → 21/11. Estos clips sirvieron para entrenar: la tabla enseña el cambio, no el acierto.
+- **El modelo no está en el repo:** BoxingVI no declara licencia. `models/golpes.json` se queda fuera de git hasta tener
+  permiso de los autores; sin él, el análisis usa las reglas de siempre.
+
 ## Limitaciones en detalle
 
 El README resume las limitaciones en pocas líneas. Este es el detalle completo, tal como estaba en el README:

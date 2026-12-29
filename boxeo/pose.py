@@ -121,6 +121,9 @@ def extract_landmarks(path, cfg, progress=None):
                     row[f"{name}_x"], row[f"{name}_y"], row[f"{name}_v"] = lm.x * w, lm.y * h, lm.visibility
                 else:
                     row[f"{name}_x"] = row[f"{name}_y"] = row[f"{name}_v"] = np.nan
+                # Sin filtrar por visibilidad: solo para reconocer golpes (boxeo/reconocer.py)
+                row[f"{name}_xr"] = pose[idx].x * w if pose is not None else np.nan
+                row[f"{name}_yr"] = pose[idx].y * h if pose is not None else np.nan
             rows.append(row)
             if progress and i % 10 == 0:
                 progress(min(i / max(info["n_frames"], 1), 1.0), "Detectando tu postura")

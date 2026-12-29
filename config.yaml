@@ -19,7 +19,8 @@ pose:
 #    shoulders: no mas abajo de la linea de hombros que max_below_shoulder
 guard:
   rule: elbow
-  max_dist_nose: 0.8       # distancia maxima muneca-nariz
+  max_dist_nose: 0.4       # distancia maxima muneca-nariz, en TRONCOS (hombros-caderas). Hasta la v2 iba en anchuras de
+                           # hombro (0.8), que se estrechan de lado (docs/DECISIONES.md, punto 25)
   max_below_shoulder: 0.15 # (solo regla shoulders) margen por debajo de la linea de hombros
   initial_up_seconds: 0.1  # la guardia se mide desde la primera vez que tienes las dos manos arriba al menos
                            # este tiempo antes del primer golpe: colocarte al empezar no cuenta

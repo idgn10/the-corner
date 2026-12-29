@@ -12,6 +12,7 @@ from boxeo.moves import detect_moves, drop_late_dodges, split_straights
 from boxeo.pose import extract_landmarks, smooth
 from boxeo.punches import detect_punches
 from boxeo.quality import assess
+from boxeo.reconocer import reconocer
 from boxeo.render import render_video
 from boxeo.scoring import SCORING_VERSION, score
 from boxeo.tips import make_tips, recording_tips
@@ -55,7 +56,12 @@ def analyze(video_path, out_dir=None, cfg=None, progress=None):
     df = add_features(smooth(raw, fps, cfg), fps, cfg)
     # Curvos y esquivas (beta, no puntuan): un curvo deja de contar como recto y no cuentan como guardia baja
     moves = detect_moves(df, fps, cfg)
-    punches, _ = split_straights(detect_punches(df, fps, cfg), moves, fps)
+    reconocidos = reconocer(df, fps, cfg)
+    if reconocidos:  # modelo entrenado; las esquivas siguen siendo por reglas
+        punches, curvos = reconocidos
+        moves = sorted(curvos + [m for m in moves if m["type"] == "esquiva"], key=lambda m: m["t"])
+    else:
+        punches, _ = split_straights(detect_punches(df, fps, cfg), moves, fps)
     punches = annotate_punches(df, punches, fps, cfg)
     moves = drop_late_dodges(moves, punches)
     metrics = compute_metrics(df, punches, fps, cfg, moves)

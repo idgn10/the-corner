@@ -46,7 +46,7 @@ Cada golpe se etiqueta con su mano. Con guardia **diestra** (`stance: orthodox`)
 
 Se usa en tres métricas. Una mano está arriba si se cumplen las dos cosas:
 
-- La muñeca está a menos de **0,8 anchuras de hombro de la nariz** (`guard.max_dist_nose`).
+- La muñeca está a menos de **0,4 troncos (hombros a caderas) de la nariz** (`guard.max_dist_nose`).
 - La muñeca está **por encima del codo** (`guard.rule: elbow`).
 
 ### El "tramo activo"
